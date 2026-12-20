@@ -6,6 +6,8 @@ Mod para Workers & Resources: Soviet Republic que mostra a inclinação do encan
 
 Precisa do jogo na versão **1.2.0.9** (64 bits) e do **Tesmio Loader 0.4.6**. Em outra versão do jogo ele fica inativo e anota o motivo em `tesmioloader.log`.
 
+![Perfil do cano e a conferência de altura ao posicionar um conector](workshop/screenshots/heights.jpg)
+
 ## Instalar e remover
 
 **Pela Oficina Steam:** inscreva-se no item e abra o jogo pelo iniciador do Tesmio, com `SewageSlopePlanner.dll` marcado. Para remover, cancele a inscrição.

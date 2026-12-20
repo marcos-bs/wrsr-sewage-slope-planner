@@ -6,6 +6,8 @@ A mod for Workers & Resources: Soviet Republic that shows the slope of your sewa
 
 It needs game version **1.2.0.9** (64-bit) and **TesmioLoader 0.4.6**. On any other game version it stays inactive and writes the reason to `tesmioloader.log`.
 
+![Pipe profile and the height check while placing a switch](workshop/screenshots/heights.jpg)
+
 ## Install and remove
 
 **Steam Workshop:** subscribe to the item and start the game with TesmioLoader's launcher, with `SewageSlopePlanner.dll` ticked. To remove it, unsubscribe.
