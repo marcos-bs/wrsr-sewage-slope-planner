@@ -1,0 +1,37 @@
+[h1]Sewage Slope Planner[/h1]
+Find out whether the sewage will flow [b]before[/b] your citizens move in and the tank overflows.
+
+[h2]What it does[/h2]
+[list]
+[*][b]Pipe profile[/b]: click a sewage pipe to see its slope on a graph, from the tank to the discharge, with the ground above it.
+[*][b]Network test[/b]: finds the sections that will not flow, in finished or planned networks.
+[*][b]Pump suggestion[/b]: says which pump to use, where to put it and at what ground height.
+[*][b]Building heights[/b]: click a sewage building to see its inlet and outlet. While you place the next one, the mod says whether the sewage will pass and how far to lower or raise the ground.
+[/list]
+
+[h2]How to use[/h2]
+[list]
+[*][b]Ctrl+Shift+E[/b]: turns the tool on or off.
+[*]Click a sewage pipe or building.
+[*][b]Test network[/b] lists every problem. [b]Go to problem[/b] moves the camera there.
+[*][b]Esc[/b] clears the reference building.
+[/list]
+
+[h2]Requirements[/h2]
+[list]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3773169177]TesmioLoader[/url] 0.4.6. Start the game with its launcher and check that SewageSlopePlanner.dll is ticked.
+[*]Game version 1.2.0.9 only. On any other version the mod stays inactive.
+[/list]
+
+[h2]Good to know[/h2]
+[list]
+[*]It writes nothing to your save and builds nothing for you.
+[*]It does not check pipe capacity, pump power or whether there is room for the pump.
+[*]English and Brazilian Portuguese. The key, the language and the window position are in SewageSlopePlanner.ini, in this item's plugins folder.
+[/list]
+
+[h1]Em português[/h1]
+Descubra se o esgoto vai escoar [b]antes[/b] de o tanque transbordar. Clique num cano para ver a inclinação num gráfico, teste a rede pronta ou em projeto, veja onde pôr a bomba e confira a altura das construções ao posicioná-las. [b]Ctrl+Shift+E[/b] liga e desliga. Precisa do TesmioLoader 0.4.6 e do jogo na versão 1.2.0.9.
+
+[h2]Licence and credits[/h2]
+GNU General Public License v3. The source code is in this item's source folder. Built on TesmioLoader by Tesmio (GPL v3). Written with the help of Claude Opus 5.5. Not affiliated with 3DIVISION or Hooded Horse.
