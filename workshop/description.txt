@@ -34,4 +34,4 @@ Find out whether the sewage will flow [b]before[/b] your citizens move in and th
 Descubra se o esgoto vai escoar [b]antes[/b] de o tanque transbordar. Clique num cano para ver a inclinação num gráfico, teste a rede pronta ou em projeto, veja onde pôr a bomba e confira a altura das construções ao posicioná-las. [b]Ctrl+Shift+E[/b] liga e desliga. Precisa do TesmioLoader 0.4.6 e do jogo na versão 1.2.0.9.
 
 [h2]Licence and credits[/h2]
-GNU General Public License v3. The source code is in this item's source folder. Built on TesmioLoader by Tesmio (GPL v3). Written with the help of Claude Opus 5.5. Not affiliated with 3DIVISION or Hooded Horse.
+GNU General Public License v3. The source code is in this item's source folder. Source and bug reports: https://github.com/marcos-bs/wrsr-sewage-slope-planner Built on TesmioLoader by Tesmio (GPL v3). Written with the help of Claude Opus 5.5. Not affiliated with 3DIVISION or Hooded Horse.
