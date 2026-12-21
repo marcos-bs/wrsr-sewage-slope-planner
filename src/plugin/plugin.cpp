@@ -688,6 +688,24 @@ template <class F> bool hook(const char* name, F detour, F& original, const char
     return true;
 }
 
+// Dentro da função do motor, e não na chamada do jogo: outros plugins (Residence Selector) só desenham
+// se o endereço de retorno for do jogo, e um gancho nosso por cima do deles o esconderia.
+bool hookPrintAll()
+{
+    static const unsigned char start[] = {  // push rdi, r12, r15; sub rsp,30; mov r9,[rcx]; mov r12,imm64
+        0x40, 0x57, 0x41, 0x54, 0x41, 0x57, 0x48, 0x83, 0xEC, 0x30, 0x4C, 0x8B, 0x09,
+        0x49, 0xBC, 0x2B, 0x47, 0xE8, 0x07, 0xA8, 0x72, 0x84, 0x7E};
+    void* target = reinterpret_cast<void*>(oPrintAll);
+    void* rest = nullptr;
+    if (H->readablePtr(target, sizeof start) &&
+        H->installInlineHook(target, reinterpret_cast<void*>(hPrintAll), &rest, start, sizeof start, "SewageSlopePlanner PrintAllTexts") && rest) {
+        oPrintAll = reinterpret_cast<PrintAllFn>(rest);
+        return true;
+    }
+    H->log("SewageSlopePlanner  gancho no motor recusado; usando a chamada do jogo (pode impedir outros plugins de desenhar)");
+    return hook("?PrintAllTexts@C3D_FONTMANAGER@@QEAAXPEAD@Z", hPrintAll, oPrintAll, "SewageSlopePlanner PrintAllTexts");
+}
+
 // O .ini da pasta tesmioloader vale mais; na falta dele, o que veio ao lado da DLL (na Oficina, uma atualização o troca).
 void setting(const char* key, char (&out)[8], const char* fallback)
 {
@@ -717,7 +735,7 @@ extern "C" __declspec(dllexport) int TsmPluginInit(const TsmHost* host, TsmPlugi
 {
     H = host;
     info->name = "Sewage Slope Planner";
-    info->version = "1.0";
+    info->version = "1.0.1";
     const auto* dos = reinterpret_cast<const IMAGE_DOS_HEADER*>(host->exeBase);
     const auto* nt = reinterpret_cast<const IMAGE_NT_HEADERS64*>(host->exeBase + dos->e_lfanew);
     if (nt->FileHeader.TimeDateStamp != kStamp) {
@@ -765,7 +783,7 @@ extern "C" __declspec(dllexport) int TsmPluginStart()
 
     // Um gancho só não atrapalha o jogo: sem o outro, a ferramenta não desenha ou não liga.
     // Daqui em diante a DLL não pode ser descarregada.
-    hook("?PrintAllTexts@C3D_FONTMANAGER@@QEAAXPEAD@Z", hPrintAll, oPrintAll, "SewageSlopePlanner PrintAllTexts");
+    hookPrintAll();
     hook("?RefreshData@C3D_INPUT@@QEAAXPEAUHWND__@@PEAVC3D_TIMER@@@Z", hRefresh, oRefresh, "SewageSlopePlanner RefreshData");
     H->log("SewageSlopePlanner  ativo; Ctrl+Shift+%c; idioma %s", g_key, tr("pt", "en"));
     return 0;

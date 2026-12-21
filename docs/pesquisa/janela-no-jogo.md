@@ -22,7 +22,7 @@ contando este. Código do teste: `spike/spike.cpp`, removido do projeto (último
 
 ## Como fazer (RVAs no executável)
 
-- **Desenho:** trocar `PrintAllTexts` na tabela de importação e desenhar depois da chamada que retorna em
+- **Desenho:** gancho no início de `PrintAllTexts`, dentro do motor (desde a 1.0.1), e desenhar depois da chamada que retorna em
   `0x34B1F1`, o fim da interface da partida. `0xC7FD4` parece equivalente, mas é de outra tela.
 - **Reconhecer essa chamada:** procurar o endereço na pilha. O Residence Selector troca a mesma entrada e fica
   entre o jogo e o gancho, então o endereço de retorno direto não serve.
@@ -39,7 +39,9 @@ contando este. Código do teste: `spike/spike.cpp`, removido do projeto (último
 - Evitar o contorno amarelo nos prédios atrás da janela.
 - ~~Janela arrastável~~ (feito).
 - O Residence Selector confere o endereço de retorno em `PrintAllTexts`. Se o nosso gancho entrar depois do dele,
-  a interface dele deixa de desenhar nesse ponto. Garantir que o nosso entre antes.
+  a interface dele deixa de desenhar nesse ponto. Aconteceu na 1.0, quando o
+  mod passou a carregar pela Oficina (depois dele, na ordem alfabética). Na 1.0.1 o gancho foi para dentro do motor,
+  onde a ordem não importa. Confirmado no jogo em 2026-12-21, com os dois abertos.
 - Escala da interface diferente da usada no teste: não verificada.
 
 ## Em aberto
